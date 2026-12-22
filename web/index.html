@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新豆瓣 — 影音评分与兴趣社区</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1 onclick="go('home')">新豆瓣</h1>
+    <nav>
+      <a href="#" onclick="go('home');return false">作品</a>
+      <a href="#" onclick="go('rank');return false">高分榜</a>
+      <a href="#" onclick="go('lists');return false">片单</a>
+      <a href="#" onclick="go('feed');return false">动态</a>
+      <a href="#" onclick="go('me');return false">我的</a>
+    </nav>
+    <div id="userbar" class="userbar"></div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<div id="toast"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

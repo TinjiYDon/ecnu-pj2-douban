@@ -1,0 +1,89 @@
+/* 极简样式：不追求美观，只求能看清数据和操作 */
+* { box-sizing: border-box; }
+body {
+  margin: 0; font: 14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #222; background: #f7f7f5;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+header { background: #1b7a3d; color: #fff; position: sticky; top: 0; z-index: 10; }
+header .wrap { display: flex; align-items: center; gap: 20px; height: 54px; }
+header h1 { font-size: 18px; margin: 0; cursor: pointer; white-space: nowrap; }
+header nav { display: flex; gap: 4px; flex: 1; }
+header nav a {
+  color: #d8f0e0; text-decoration: none; padding: 6px 10px; border-radius: 4px;
+}
+header nav a:hover { background: rgba(255,255,255,.15); color: #fff; }
+.userbar { display: flex; gap: 8px; align-items: center; white-space: nowrap; font-size: 13px; }
+
+main { padding: 20px 0 60px; }
+h2 { font-size: 17px; margin: 0 0 12px; }
+h3 { font-size: 15px; margin: 20px 0 8px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px,1fr)); gap: 12px; }
+.card {
+  background: #fff; border: 1px solid #e3e3df; border-radius: 6px; padding: 12px;
+}
+.card h4 { margin: 0 0 6px; font-size: 14px; }
+.card h4 a { color: #1a3b6d; text-decoration: none; }
+.card h4 a:hover { text-decoration: underline; }
+.meta { color: #777; font-size: 12px; }
+.tag {
+  display: inline-block; background: #eef5ef; color: #2c6b45; border-radius: 3px;
+  padding: 1px 6px; font-size: 12px; margin: 2px 4px 2px 0;
+}
+.stars { color: #d69b19; font-weight: 600; }
+
+button {
+  font: inherit; padding: 5px 12px; border-radius: 4px; border: 1px solid #ccc;
+  background: #fff; cursor: pointer;
+}
+button:hover { background: #f0f0ec; }
+button.primary { background: #1b7a3d; border-color: #1b7a3d; color: #fff; }
+button.primary:hover { background: #155f30; }
+button.danger { border-color: #d9534f; color: #d9534f; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+input, select, textarea {
+  font: inherit; padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px;
+  background: #fff;
+}
+input[type=text], input[type=password] { min-width: 150px; }
+textarea { width: 100%; min-height: 60px; resize: vertical; }
+
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+.panel { background: #fff; border: 1px solid #e3e3df; border-radius: 6px; padding: 16px; margin: 14px 0; }
+.panel.narrow { max-width: 400px; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; }
+th, td { border: 1px solid #e3e3df; padding: 6px 8px; text-align: left; }
+th { background: #f2f2ee; font-weight: 600; }
+tr:nth-child(even) td { background: #fcfcfa; }
+
+.review { border-top: 1px solid #eee; padding: 10px 0; }
+.review:first-child { border-top: none; }
+.review .who { font-weight: 600; color: #1a3b6d; }
+.review .time { color: #999; font-size: 12px; margin-left: 8px; }
+.review .body { margin: 6px 0; white-space: pre-wrap; }
+.review .acts { display: flex; gap: 6px; align-items: center; font-size: 12px; }
+
+.dist { display: flex; flex-direction: column; gap: 3px; max-width: 320px; }
+.dist .bar { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.dist .fill { height: 12px; background: #d69b19; border-radius: 2px; min-width: 2px; }
+
+#toast {
+  position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column;
+  gap: 8px; z-index: 100;
+}
+#toast div {
+  padding: 8px 14px; border-radius: 4px; color: #fff; background: #333;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2); animation: in .2s ease-out;
+}
+#toast div.err { background: #b52b27; }
+#toast div.ok { background: #1b7a3d; }
+@keyframes in { from { transform: translateY(8px); opacity: 0 } to { transform: none; opacity: 1 } }
+
+.empty { color: #999; padding: 24px; text-align: center; }
+.hint { color: #888; font-size: 12px; }
+.crumb { color: #888; font-size: 12px; margin-bottom: 8px; }
+.crumb a { color: #1a3b6d; }

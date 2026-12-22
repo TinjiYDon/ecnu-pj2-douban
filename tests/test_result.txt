@@ -1,0 +1,61 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\lenovo\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\lenovo\Documents\deepseek-harness\default-workspace\homework_work\douban_project
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 46 items
+
+tests/test_all.py::TestSeedData::test_health_and_counts PASSED           [  2%]
+tests/test_all.py::TestSeedData::test_movie_fields_complete PASSED       [  4%]
+tests/test_all.py::TestSeedData::test_director_present PASSED            [  6%]
+tests/test_all.py::TestSeedData::test_consistency_views_empty PASSED     [  8%]
+tests/test_all.py::TestSeedData::test_pagination PASSED                  [ 10%]
+tests/test_all.py::TestAuth::test_register_login_logout PASSED           [ 13%]
+tests/test_all.py::TestAuth::test_duplicate_username PASSED              [ 15%]
+tests/test_all.py::TestAuth::test_wrong_password PASSED                  [ 17%]
+tests/test_all.py::TestAuth::test_bad_username_format PASSED             [ 19%]
+tests/test_all.py::TestAuth::test_unauthenticated_cannot_write PASSED    [ 21%]
+tests/test_all.py::TestSearch::test_search_by_keyword PASSED             [ 23%]
+tests/test_all.py::TestSearch::test_search_partial_keyword PASSED        [ 26%]
+tests/test_all.py::TestSearch::test_search_no_result PASSED              [ 28%]
+tests/test_all.py::TestSearch::test_filter_by_tag PASSED                 [ 30%]
+tests/test_all.py::TestSearch::test_filter_by_tag_and_year PASSED        [ 32%]
+tests/test_all.py::TestSearch::test_tag_list_counts_match PASSED         [ 34%]
+tests/test_all.py::TestSearch::test_sort_by_year PASSED                  [ 36%]
+tests/test_all.py::TestSearch::test_private_list_visible_to_owner PASSED [ 39%]
+tests/test_all.py::TestReview::test_create_update_delete_flow PASSED     [ 41%]
+tests/test_all.py::TestReview::test_cannot_delete_others_review PASSED   [ 43%]
+tests/test_all.py::TestReview::test_review_appears_on_movie_detail PASSED [ 45%]
+tests/test_all.py::TestReview::test_watch_status_upsert PASSED           [ 47%]
+tests/test_all.py::TestConstraints::test_duplicate_rating_blocked_by_db PASSED [ 50%]
+tests/test_all.py::TestConstraints::test_rating_out_of_range_blocked PASSED [ 52%]
+tests/test_all.py::TestConstraints::test_rating_out_of_range_via_api PASSED [ 54%]
+tests/test_all.py::TestConstraints::test_duplicate_like_blocked PASSED   [ 56%]
+tests/test_all.py::TestConstraints::test_duplicate_follow_blocked PASSED [ 58%]
+tests/test_all.py::TestConstraints::test_follow_self_blocked PASSED      [ 60%]
+tests/test_all.py::TestConstraints::test_follow_self_blocked_by_db_check PASSED [ 63%]
+tests/test_all.py::TestConstraints::test_username_format_check_in_db PASSED [ 65%]
+tests/test_all.py::TestConstraints::test_duplicate_username_db_unique PASSED [ 67%]
+tests/test_all.py::TestConstraints::test_double_add_to_list_blocked PASSED [ 69%]
+tests/test_all.py::TestConstraints::test_cannot_add_to_others_list PASSED [ 71%]
+tests/test_all.py::TestConstraints::test_title_not_null_constraint PASSED [ 73%]
+tests/test_all.py::TestConstraints::test_foreign_key_enforced PASSED     [ 76%]
+tests/test_all.py::TestConstraints::test_cascade_delete PASSED           [ 78%]
+tests/test_all.py::TestRatingStats::test_stats_update_on_insert_update_delete PASSED [ 80%]
+tests/test_all.py::TestRatingStats::test_like_count_sync PASSED          [ 82%]
+tests/test_all.py::TestRatingStats::test_ranking_excludes_low_count PASSED [ 84%]
+tests/test_all.py::TestRatingStats::test_ranking_sorted PASSED           [ 86%]
+tests/test_all.py::TestCommunity::test_list_lifecycle PASSED             [ 89%]
+tests/test_all.py::TestCommunity::test_follow_and_feed PASSED            [ 91%]
+tests/test_all.py::TestCommunity::test_feed_includes_self PASSED         [ 93%]
+tests/test_all.py::TestCommunity::test_my_profile_records PASSED         [ 95%]
+tests/test_all.py::TestIndexes::test_trigram_index_used PASSED           [ 97%]
+tests/test_all.py::TestIndexes::test_review_movie_time_index PASSED      [100%]
+
+============================== warnings summary ===============================
+..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\starlette\testclient.py:45
+  C:\Users\lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\starlette\testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 46 passed, 1 warning in 7.31s ========================

@@ -1,0 +1,67 @@
+========================================================================
+真实 HTTP 端到端测试（BASE=http://127.0.0.1:8765）
+========================================================================
+
+[1] 健康检查与示例数据
+  [PASS] GET /api/health                        200
+  [PASS] GET /api/stats                         200
+     库内：作品 127 / 标签 26 / 人员 693 / 豆瓣短评 126
+
+[2] 注册 / 登录 / 退出
+  [PASS] POST /api/register                      200
+  [PASS] GET /api/me                            200
+  [PASS] POST /api/login                         200
+  [PASS] POST /api/login                         401
+
+[3] 检索与筛选
+  [PASS] GET /api/movies?limit=5&sort=rating    200
+  [PASS] GET /api/movies?q=%E8%80%81%E5%8F%8B%E 200
+  [PASS] GET /api/movies?tag=%E5%8A%A8%E7%94%BB 200
+  [PASS] GET /api/movies/8                      200
+
+[4] 评分与短评（发表/修改/删除）
+  [PASS] PUT /api/movies/8/review               200
+     发表后 movie_stats = {'rating_count': 4, 'rating_avg': 4.75}
+  [PASS] PUT /api/movies/8/review               200
+     修改后 movie_stats = {'rating_count': 4, 'rating_avg': 4.0}
+
+[5] 约束：重复打分不会新增、非法分值被拒
+  [PASS] GET /api/reviews?user_id=34&limit=100  200
+  [PASS] PUT /api/movies/8/review               200
+  [PASS] GET /api/reviews?user_id=34&limit=100  200
+     该用户评分数：1 → 1 ✔ 未重复
+  [PASS] PUT /api/movies/8/review               400
+  [PASS] PUT /api/movies/8/review               400
+
+[6] 点赞（含重复点赞拦截）
+  [PASS] GET /api/reviews?limit=1               200
+  [PASS] POST /api/reviews/31/like               200
+     点赞后 like_count = 1
+  [PASS] POST /api/reviews/31/like               409
+  [PASS] DELETE /api/reviews/31/like               200
+
+[7] 片单（创建/加作品/移除/删除）
+  [PASS] POST /api/lists                         200
+  [PASS] POST /api/lists/9/items                 200
+  [PASS] POST /api/lists/9/items                 409
+  [PASS] GET /api/lists/9                       200
+  [PASS] DELETE /api/lists/9/items/8               200
+  [PASS] DELETE /api/lists/9                       200
+
+[8] 关注与动态（含关注自己拦截）
+  [PASS] POST /api/register                      200
+  [PASS] POST /api/users/35/follow               200
+  [PASS] POST /api/users/35/follow               409
+  [PASS] POST /api/users/34/follow               400
+  [PASS] GET /api/users/34/following            200
+  [PASS] GET /api/users/35/followers            200
+  [PASS] GET /api/feed                          200
+
+[9] 删除评分并确认统计回退
+  [PASS] DELETE /api/reviews/31                    200
+  [PASS] GET /api/movies/8                      200
+     删除后该作品：rating_count=3 rating_avg=4.67
+
+========================================================================
+结果：36 通过，0 失败
+全部通过。

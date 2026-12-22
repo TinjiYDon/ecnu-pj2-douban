@@ -1,0 +1,59 @@
+{
+ "raw_items": 127,
+ "raw_abstracts": 127,
+ "clean_movies": 127,
+ "dropped": {
+  "no_title": 0,
+  "no_abstract": 0
+ },
+ "with_year": 127,
+ "with_country": 127,
+ "with_duration": 126,
+ "with_douban_rating": 127,
+ "with_tags": 127,
+ "summary_all_derived": true,
+ "media_type": {
+  "movie": 69,
+  "tv": 58
+ },
+ "n_tags": 26,
+ "n_people": 693,
+ "n_credits": 913,
+ "n_short_comments": 126,
+ "tag_distribution": {
+  "剧情": 68,
+  "喜剧": 46,
+  "爱情": 30,
+  "动画": 23,
+  "冒险": 18,
+  "科幻": 16,
+  "犯罪": 16,
+  "动作": 15,
+  "奇幻": 15,
+  "家庭": 9,
+  "纪录片": 8,
+  "悬疑": 7,
+  "惊悚": 7,
+  "古装": 5,
+  "同性": 5,
+  "历史": 4,
+  "运动": 4,
+  "音乐": 3,
+  "歌舞": 3,
+  "真人秀": 3,
+  "儿童": 3,
+  "灾难": 3,
+  "恐怖": 2,
+  "传记": 1,
+  "西部": 1,
+  "战争": 1
+ },
+ "year_range": [
+  1965,
+  2026
+ ],
+ "rating_range": [
+  6.3,
+  9.9
+ ]
+}

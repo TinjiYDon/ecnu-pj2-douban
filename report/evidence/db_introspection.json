@@ -1,0 +1,1725 @@
+{
+  "database": {
+    "version": "PostgreSQL 16.14, compiled by Visual C++ build 1944, 64-bit",
+    "db": "douban",
+    "schema": "douban",
+    "size": "9311 kB"
+  },
+  "extensions": [
+    {
+      "extname": "pg_trgm",
+      "extversion": "1.6"
+    },
+    {
+      "extname": "plpgsql",
+      "extversion": "1.0"
+    }
+  ],
+  "tables": [
+    {
+      "table_name": "app_user",
+      "est_rows": -1,
+      "total_size": "48 kB",
+      "comment": null
+    },
+    {
+      "table_name": "curated_list",
+      "est_rows": -1,
+      "total_size": "64 kB",
+      "comment": null
+    },
+    {
+      "table_name": "douban_short_comment",
+      "est_rows": -1,
+      "total_size": "104 kB",
+      "comment": null
+    },
+    {
+      "table_name": "follow",
+      "est_rows": -1,
+      "total_size": "56 kB",
+      "comment": null
+    },
+    {
+      "table_name": "list_item",
+      "est_rows": -1,
+      "total_size": "24 kB",
+      "comment": null
+    },
+    {
+      "table_name": "movie",
+      "est_rows": -1,
+      "total_size": "200 kB",
+      "comment": null
+    },
+    {
+      "table_name": "movie_credit",
+      "est_rows": -1,
+      "total_size": "128 kB",
+      "comment": null
+    },
+    {
+      "table_name": "movie_tag",
+      "est_rows": -1,
+      "total_size": "104 kB",
+      "comment": null
+    },
+    {
+      "table_name": "person",
+      "est_rows": -1,
+      "total_size": "144 kB",
+      "comment": null
+    },
+    {
+      "table_name": "review",
+      "est_rows": -1,
+      "total_size": "80 kB",
+      "comment": null
+    },
+    {
+      "table_name": "review_like",
+      "est_rows": -1,
+      "total_size": "40 kB",
+      "comment": null
+    },
+    {
+      "table_name": "tag",
+      "est_rows": -1,
+      "total_size": "40 kB",
+      "comment": null
+    },
+    {
+      "table_name": "watch_status",
+      "est_rows": -1,
+      "total_size": "24 kB",
+      "comment": null
+    }
+  ],
+  "columns": [
+    {
+      "table_name": "app_user",
+      "ordinal_position": 1,
+      "column_name": "user_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "app_user",
+      "ordinal_position": 2,
+      "column_name": "username",
+      "data_type": "character varying",
+      "character_maximum_length": 30,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "app_user",
+      "ordinal_position": 3,
+      "column_name": "password_hash",
+      "data_type": "character varying",
+      "character_maximum_length": 200,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "app_user",
+      "ordinal_position": 4,
+      "column_name": "nickname",
+      "data_type": "character varying",
+      "character_maximum_length": 50,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "app_user",
+      "ordinal_position": 5,
+      "column_name": "bio",
+      "data_type": "character varying",
+      "character_maximum_length": 300,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "app_user",
+      "ordinal_position": 6,
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "character_maximum_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "curated_list",
+      "ordinal_position": 1,
+      "column_name": "list_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "curated_list",
+      "ordinal_position": 2,
+      "column_name": "owner_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "curated_list",
+      "ordinal_position": 3,
+      "column_name": "title",
+      "data_type": "character varying",
+      "character_maximum_length": 100,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "curated_list",
+      "ordinal_position": 4,
+      "column_name": "description",
+      "data_type": "character varying",
+      "character_maximum_length": 500,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "curated_list",
+      "ordinal_position": 5,
+      "column_name": "is_public",
+      "data_type": "boolean",
+      "character_maximum_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "true"
+    },
+    {
+      "table_name": "curated_list",
+      "ordinal_position": 6,
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "character_maximum_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "douban_short_comment",
+      "ordinal_position": 1,
+      "column_name": "comment_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": "nextval('douban_short_comment_comment_id_seq'::regclass)"
+    },
+    {
+      "table_name": "douban_short_comment",
+      "ordinal_position": 2,
+      "column_name": "movie_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "douban_short_comment",
+      "ordinal_position": 3,
+      "column_name": "author",
+      "data_type": "character varying",
+      "character_maximum_length": 100,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "douban_short_comment",
+      "ordinal_position": 4,
+      "column_name": "content",
+      "data_type": "character varying",
+      "character_maximum_length": 600,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "douban_short_comment",
+      "ordinal_position": 5,
+      "column_name": "source",
+      "data_type": "character varying",
+      "character_maximum_length": 60,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "'subject_abstract.short_comment'::character varying"
+    },
+    {
+      "table_name": "douban_short_comment",
+      "ordinal_position": 6,
+      "column_name": "fetched_at",
+      "data_type": "timestamp with time zone",
+      "character_maximum_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "follow",
+      "ordinal_position": 1,
+      "column_name": "follower_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "follow",
+      "ordinal_position": 2,
+      "column_name": "followee_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "follow",
+      "ordinal_position": 3,
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "character_maximum_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "list_item",
+      "ordinal_position": 1,
+      "column_name": "list_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "list_item",
+      "ordinal_position": 2,
+      "column_name": "movie_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "list_item",
+      "ordinal_position": 3,
+      "column_name": "note",
+      "data_type": "character varying",
+      "character_maximum_length": 300,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "list_item",
+      "ordinal_position": 4,
+      "column_name": "ord",
+      "data_type": "smallint",
+      "character_maximum_length": null,
+      "numeric_precision": 16,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "list_item",
+      "ordinal_position": 5,
+      "column_name": "added_at",
+      "data_type": "timestamp with time zone",
+      "character_maximum_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 1,
+      "column_name": "movie_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 2,
+      "column_name": "douban_id",
+      "data_type": "character varying",
+      "character_maximum_length": 20,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 3,
+      "column_name": "title",
+      "data_type": "character varying",
+      "character_maximum_length": 200,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 4,
+      "column_name": "original_title",
+      "data_type": "character varying",
+      "character_maximum_length": 200,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 5,
+      "column_name": "year",
+      "data_type": "smallint",
+      "character_maximum_length": null,
+      "numeric_precision": 16,
+      "numeric_scale": 0,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 6,
+      "column_name": "country",
+      "data_type": "character varying",
+      "character_maximum_length": 80,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 7,
+      "column_name": "duration_min",
+      "data_type": "smallint",
+      "character_maximum_length": null,
+      "numeric_precision": 16,
+      "numeric_scale": 0,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 8,
+      "column_name": "summary",
+      "data_type": "text",
+      "character_maximum_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 9,
+      "column_name": "cover_url",
+      "data_type": "character varying",
+      "character_maximum_length": 500,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 10,
+      "column_name": "douban_url",
+      "data_type": "character varying",
+      "character_maximum_length": 200,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 11,
+      "column_name": "douban_rating",
+      "data_type": "numeric",
+      "character_maximum_length": null,
+      "numeric_precision": 3,
+      "numeric_scale": 1,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 12,
+      "column_name": "media_type",
+      "data_type": "character varying",
+      "character_maximum_length": 10,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "'movie'::character varying"
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 13,
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "character_maximum_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 14,
+      "column_name": "rating_count",
+      "data_type": "integer",
+      "character_maximum_length": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 15,
+      "column_name": "rating_avg",
+      "data_type": "numeric",
+      "character_maximum_length": null,
+      "numeric_precision": 3,
+      "numeric_scale": 2,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "movie",
+      "ordinal_position": 16,
+      "column_name": "summary_source",
+      "data_type": "character varying",
+      "character_maximum_length": 20,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "'none'::character varying"
+    },
+    {
+      "table_name": "movie_credit",
+      "ordinal_position": 1,
+      "column_name": "movie_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "movie_credit",
+      "ordinal_position": 2,
+      "column_name": "person_id",
+      "data_type": "integer",
+      "character_maximum_length": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "movie_credit",
+      "ordinal_position": 3,
+      "column_name": "role",
+      "data_type": "character varying",
+      "character_maximum_length": 10,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "movie_credit",
+      "ordinal_position": 4,
+      "column_name": "ord",
+      "data_type": "smallint",
+      "character_maximum_length": null,
+      "numeric_precision": 16,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "movie_tag",
+      "ordinal_position": 1,
+      "column_name": "movie_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "movie_tag",
+      "ordinal_position": 2,
+      "column_name": "tag_id",
+      "data_type": "integer",
+      "character_maximum_length": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "person",
+      "ordinal_position": 1,
+      "column_name": "person_id",
+      "data_type": "integer",
+      "character_maximum_length": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": "nextval('person_person_id_seq'::regclass)"
+    },
+    {
+      "table_name": "person",
+      "ordinal_position": 2,
+      "column_name": "name",
+      "data_type": "character varying",
+      "character_maximum_length": 100,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "person",
+      "ordinal_position": 3,
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "character_maximum_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "review",
+      "ordinal_position": 1,
+      "column_name": "review_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "review",
+      "ordinal_position": 2,
+      "column_name": "user_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "review",
+      "ordinal_position": 3,
+      "column_name": "movie_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "review",
+      "ordinal_position": 4,
+      "column_name": "rating",
+      "data_type": "smallint",
+      "character_maximum_length": null,
+      "numeric_precision": 16,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "review",
+      "ordinal_position": 5,
+      "column_name": "content",
+      "data_type": "character varying",
+      "character_maximum_length": 600,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "review",
+      "ordinal_position": 6,
+      "column_name": "like_count",
+      "data_type": "integer",
+      "character_maximum_length": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "review",
+      "ordinal_position": 7,
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "character_maximum_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "review",
+      "ordinal_position": 8,
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "character_maximum_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "review_like",
+      "ordinal_position": 1,
+      "column_name": "review_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "review_like",
+      "ordinal_position": 2,
+      "column_name": "user_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "review_like",
+      "ordinal_position": 3,
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "character_maximum_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "tag",
+      "ordinal_position": 1,
+      "column_name": "tag_id",
+      "data_type": "integer",
+      "character_maximum_length": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": "nextval('tag_tag_id_seq'::regclass)"
+    },
+    {
+      "table_name": "tag",
+      "ordinal_position": 2,
+      "column_name": "name",
+      "data_type": "character varying",
+      "character_maximum_length": 40,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "tag",
+      "ordinal_position": 3,
+      "column_name": "source",
+      "data_type": "character varying",
+      "character_maximum_length": 10,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "'derived'::character varying"
+    },
+    {
+      "table_name": "tag",
+      "ordinal_position": 4,
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "character_maximum_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "v_consistency_check",
+      "ordinal_position": 1,
+      "column_name": "movie_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_consistency_check",
+      "ordinal_position": 2,
+      "column_name": "title",
+      "data_type": "character varying",
+      "character_maximum_length": 200,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_consistency_check",
+      "ordinal_position": 3,
+      "column_name": "cached_count",
+      "data_type": "integer",
+      "character_maximum_length": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_consistency_check",
+      "ordinal_position": 4,
+      "column_name": "real_count",
+      "data_type": "integer",
+      "character_maximum_length": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_consistency_check",
+      "ordinal_position": 5,
+      "column_name": "cached_avg",
+      "data_type": "numeric",
+      "character_maximum_length": null,
+      "numeric_precision": 3,
+      "numeric_scale": 2,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_consistency_check",
+      "ordinal_position": 6,
+      "column_name": "real_avg",
+      "data_type": "numeric",
+      "character_maximum_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_like_consistency_check",
+      "ordinal_position": 1,
+      "column_name": "review_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_like_consistency_check",
+      "ordinal_position": 2,
+      "column_name": "cached",
+      "data_type": "integer",
+      "character_maximum_length": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_like_consistency_check",
+      "ordinal_position": 3,
+      "column_name": "real",
+      "data_type": "integer",
+      "character_maximum_length": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_movie_rank",
+      "ordinal_position": 1,
+      "column_name": "movie_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_movie_rank",
+      "ordinal_position": 2,
+      "column_name": "title",
+      "data_type": "character varying",
+      "character_maximum_length": 200,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_movie_rank",
+      "ordinal_position": 3,
+      "column_name": "year",
+      "data_type": "smallint",
+      "character_maximum_length": null,
+      "numeric_precision": 16,
+      "numeric_scale": 0,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_movie_rank",
+      "ordinal_position": 4,
+      "column_name": "media_type",
+      "data_type": "character varying",
+      "character_maximum_length": 10,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_movie_rank",
+      "ordinal_position": 5,
+      "column_name": "rating_avg",
+      "data_type": "numeric",
+      "character_maximum_length": null,
+      "numeric_precision": 3,
+      "numeric_scale": 2,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_movie_rank",
+      "ordinal_position": 6,
+      "column_name": "rating_count",
+      "data_type": "integer",
+      "character_maximum_length": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_movie_rank",
+      "ordinal_position": 7,
+      "column_name": "rank_no",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_movie_star_dist",
+      "ordinal_position": 1,
+      "column_name": "movie_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_movie_star_dist",
+      "ordinal_position": 2,
+      "column_name": "title",
+      "data_type": "character varying",
+      "character_maximum_length": 200,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_movie_star_dist",
+      "ordinal_position": 3,
+      "column_name": "star",
+      "data_type": "integer",
+      "character_maximum_length": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "v_movie_star_dist",
+      "ordinal_position": 4,
+      "column_name": "cnt",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "watch_status",
+      "ordinal_position": 1,
+      "column_name": "user_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "watch_status",
+      "ordinal_position": 2,
+      "column_name": "movie_id",
+      "data_type": "bigint",
+      "character_maximum_length": null,
+      "numeric_precision": 64,
+      "numeric_scale": 0,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "watch_status",
+      "ordinal_position": 3,
+      "column_name": "status",
+      "data_type": "character varying",
+      "character_maximum_length": 10,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "watch_status",
+      "ordinal_position": 4,
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "character_maximum_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_nullable": "NO",
+      "column_default": "now()"
+    }
+  ],
+  "constraints": [
+    {
+      "conname": "app_user_nickname_not_blank",
+      "contype": "c",
+      "table_name": "app_user",
+      "definition": "CHECK ((btrim((nickname)::text) <> ''::text))"
+    },
+    {
+      "conname": "app_user_username_format",
+      "contype": "c",
+      "table_name": "app_user",
+      "definition": "CHECK (((username)::text ~ '^[A-Za-z0-9_]{3,30}$'::text))"
+    },
+    {
+      "conname": "app_user_pkey",
+      "contype": "p",
+      "table_name": "app_user",
+      "definition": "PRIMARY KEY (user_id)"
+    },
+    {
+      "conname": "app_user_username_key",
+      "contype": "u",
+      "table_name": "app_user",
+      "definition": "UNIQUE (username)"
+    },
+    {
+      "conname": "curated_list_title_not_blank",
+      "contype": "c",
+      "table_name": "curated_list",
+      "definition": "CHECK ((btrim((title)::text) <> ''::text))"
+    },
+    {
+      "conname": "curated_list_owner_id_fkey",
+      "contype": "f",
+      "table_name": "curated_list",
+      "definition": "FOREIGN KEY (owner_id) REFERENCES app_user(user_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "curated_list_pkey",
+      "contype": "p",
+      "table_name": "curated_list",
+      "definition": "PRIMARY KEY (list_id)"
+    },
+    {
+      "conname": "curated_list_owner_title_uniq",
+      "contype": "u",
+      "table_name": "curated_list",
+      "definition": "UNIQUE (owner_id, title)"
+    },
+    {
+      "conname": "douban_short_comment_content_not_blank",
+      "contype": "c",
+      "table_name": "douban_short_comment",
+      "definition": "CHECK ((btrim((content)::text) <> ''::text))"
+    },
+    {
+      "conname": "douban_short_comment_movie_id_fkey",
+      "contype": "f",
+      "table_name": "douban_short_comment",
+      "definition": "FOREIGN KEY (movie_id) REFERENCES movie(movie_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "douban_short_comment_pkey",
+      "contype": "p",
+      "table_name": "douban_short_comment",
+      "definition": "PRIMARY KEY (comment_id)"
+    },
+    {
+      "conname": "follow_no_self",
+      "contype": "c",
+      "table_name": "follow",
+      "definition": "CHECK ((follower_id <> followee_id))"
+    },
+    {
+      "conname": "follow_followee_id_fkey",
+      "contype": "f",
+      "table_name": "follow",
+      "definition": "FOREIGN KEY (followee_id) REFERENCES app_user(user_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "follow_follower_id_fkey",
+      "contype": "f",
+      "table_name": "follow",
+      "definition": "FOREIGN KEY (follower_id) REFERENCES app_user(user_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "follow_pkey",
+      "contype": "p",
+      "table_name": "follow",
+      "definition": "PRIMARY KEY (follower_id, followee_id)"
+    },
+    {
+      "conname": "list_item_ord_check",
+      "contype": "c",
+      "table_name": "list_item",
+      "definition": "CHECK ((ord >= 0))"
+    },
+    {
+      "conname": "list_item_list_id_fkey",
+      "contype": "f",
+      "table_name": "list_item",
+      "definition": "FOREIGN KEY (list_id) REFERENCES curated_list(list_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "list_item_movie_id_fkey",
+      "contype": "f",
+      "table_name": "list_item",
+      "definition": "FOREIGN KEY (movie_id) REFERENCES movie(movie_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "list_item_pkey",
+      "contype": "p",
+      "table_name": "list_item",
+      "definition": "PRIMARY KEY (list_id, movie_id)"
+    },
+    {
+      "conname": "movie_douban_rating_check",
+      "contype": "c",
+      "table_name": "movie",
+      "definition": "CHECK (((douban_rating IS NULL) OR ((douban_rating >= (0)::numeric) AND (douban_rating <= (10)::numeric))))"
+    },
+    {
+      "conname": "movie_duration_min_check",
+      "contype": "c",
+      "table_name": "movie",
+      "definition": "CHECK (((duration_min IS NULL) OR (duration_min > 0)))"
+    },
+    {
+      "conname": "movie_media_type_check",
+      "contype": "c",
+      "table_name": "movie",
+      "definition": "CHECK (((media_type)::text = ANY ((ARRAY['movie'::character varying, 'tv'::character varying])::text[])))"
+    },
+    {
+      "conname": "movie_rating_avg_check",
+      "contype": "c",
+      "table_name": "movie",
+      "definition": "CHECK (((rating_avg IS NULL) OR ((rating_avg >= (1)::numeric) AND (rating_avg <= (5)::numeric))))"
+    },
+    {
+      "conname": "movie_rating_count_check",
+      "contype": "c",
+      "table_name": "movie",
+      "definition": "CHECK ((rating_count >= 0))"
+    },
+    {
+      "conname": "movie_summary_source_check",
+      "contype": "c",
+      "table_name": "movie",
+      "definition": "CHECK (((summary_source)::text = ANY ((ARRAY['douban'::character varying, 'derived'::character varying, 'none'::character varying])::text[])))"
+    },
+    {
+      "conname": "movie_title_not_blank",
+      "contype": "c",
+      "table_name": "movie",
+      "definition": "CHECK ((btrim((title)::text) <> ''::text))"
+    },
+    {
+      "conname": "movie_year_check",
+      "contype": "c",
+      "table_name": "movie",
+      "definition": "CHECK (((year IS NULL) OR ((year >= 1888) AND (year <= 2100))))"
+    },
+    {
+      "conname": "movie_pkey",
+      "contype": "p",
+      "table_name": "movie",
+      "definition": "PRIMARY KEY (movie_id)"
+    },
+    {
+      "conname": "movie_douban_id_key",
+      "contype": "u",
+      "table_name": "movie",
+      "definition": "UNIQUE (douban_id)"
+    },
+    {
+      "conname": "movie_credit_ord_check",
+      "contype": "c",
+      "table_name": "movie_credit",
+      "definition": "CHECK ((ord >= 0))"
+    },
+    {
+      "conname": "movie_credit_role_check",
+      "contype": "c",
+      "table_name": "movie_credit",
+      "definition": "CHECK (((role)::text = ANY ((ARRAY['director'::character varying, 'actor'::character varying, 'writer'::character varying])::text[])))"
+    },
+    {
+      "conname": "movie_credit_movie_id_fkey",
+      "contype": "f",
+      "table_name": "movie_credit",
+      "definition": "FOREIGN KEY (movie_id) REFERENCES movie(movie_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "movie_credit_person_id_fkey",
+      "contype": "f",
+      "table_name": "movie_credit",
+      "definition": "FOREIGN KEY (person_id) REFERENCES person(person_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "movie_credit_pkey",
+      "contype": "p",
+      "table_name": "movie_credit",
+      "definition": "PRIMARY KEY (movie_id, person_id, role)"
+    },
+    {
+      "conname": "movie_tag_movie_id_fkey",
+      "contype": "f",
+      "table_name": "movie_tag",
+      "definition": "FOREIGN KEY (movie_id) REFERENCES movie(movie_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "movie_tag_tag_id_fkey",
+      "contype": "f",
+      "table_name": "movie_tag",
+      "definition": "FOREIGN KEY (tag_id) REFERENCES tag(tag_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "movie_tag_pkey",
+      "contype": "p",
+      "table_name": "movie_tag",
+      "definition": "PRIMARY KEY (movie_id, tag_id)"
+    },
+    {
+      "conname": "person_name_not_blank",
+      "contype": "c",
+      "table_name": "person",
+      "definition": "CHECK ((btrim((name)::text) <> ''::text))"
+    },
+    {
+      "conname": "person_pkey",
+      "contype": "p",
+      "table_name": "person",
+      "definition": "PRIMARY KEY (person_id)"
+    },
+    {
+      "conname": "person_name_key",
+      "contype": "u",
+      "table_name": "person",
+      "definition": "UNIQUE (name)"
+    },
+    {
+      "conname": "review_like_count_check",
+      "contype": "c",
+      "table_name": "review",
+      "definition": "CHECK ((like_count >= 0))"
+    },
+    {
+      "conname": "review_rating_check",
+      "contype": "c",
+      "table_name": "review",
+      "definition": "CHECK (((rating >= 1) AND (rating <= 5)))"
+    },
+    {
+      "conname": "review_movie_id_fkey",
+      "contype": "f",
+      "table_name": "review",
+      "definition": "FOREIGN KEY (movie_id) REFERENCES movie(movie_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "review_user_id_fkey",
+      "contype": "f",
+      "table_name": "review",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_user(user_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "review_pkey",
+      "contype": "p",
+      "table_name": "review",
+      "definition": "PRIMARY KEY (review_id)"
+    },
+    {
+      "conname": "review_one_per_user_movie",
+      "contype": "u",
+      "table_name": "review",
+      "definition": "UNIQUE (user_id, movie_id)"
+    },
+    {
+      "conname": "review_like_review_id_fkey",
+      "contype": "f",
+      "table_name": "review_like",
+      "definition": "FOREIGN KEY (review_id) REFERENCES review(review_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "review_like_user_id_fkey",
+      "contype": "f",
+      "table_name": "review_like",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_user(user_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "review_like_pkey",
+      "contype": "p",
+      "table_name": "review_like",
+      "definition": "PRIMARY KEY (review_id, user_id)"
+    },
+    {
+      "conname": "tag_name_not_blank",
+      "contype": "c",
+      "table_name": "tag",
+      "definition": "CHECK ((btrim((name)::text) <> ''::text))"
+    },
+    {
+      "conname": "tag_source_check",
+      "contype": "c",
+      "table_name": "tag",
+      "definition": "CHECK (((source)::text = ANY ((ARRAY['douban'::character varying, 'derived'::character varying])::text[])))"
+    },
+    {
+      "conname": "tag_pkey",
+      "contype": "p",
+      "table_name": "tag",
+      "definition": "PRIMARY KEY (tag_id)"
+    },
+    {
+      "conname": "tag_name_key",
+      "contype": "u",
+      "table_name": "tag",
+      "definition": "UNIQUE (name)"
+    },
+    {
+      "conname": "watch_status_status_check",
+      "contype": "c",
+      "table_name": "watch_status",
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['wish'::character varying, 'doing'::character varying, 'done'::character varying])::text[])))"
+    },
+    {
+      "conname": "watch_status_movie_id_fkey",
+      "contype": "f",
+      "table_name": "watch_status",
+      "definition": "FOREIGN KEY (movie_id) REFERENCES movie(movie_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "watch_status_user_id_fkey",
+      "contype": "f",
+      "table_name": "watch_status",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_user(user_id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "watch_status_pkey",
+      "contype": "p",
+      "table_name": "watch_status",
+      "definition": "PRIMARY KEY (user_id, movie_id)"
+    }
+  ],
+  "indexes": [
+    {
+      "indexname": "app_user_pkey",
+      "tablename": "app_user",
+      "indexdef": "CREATE UNIQUE INDEX app_user_pkey ON douban.app_user USING btree (user_id)"
+    },
+    {
+      "indexname": "app_user_username_key",
+      "tablename": "app_user",
+      "indexdef": "CREATE UNIQUE INDEX app_user_username_key ON douban.app_user USING btree (username)"
+    },
+    {
+      "indexname": "curated_list_owner_title_uniq",
+      "tablename": "curated_list",
+      "indexdef": "CREATE UNIQUE INDEX curated_list_owner_title_uniq ON douban.curated_list USING btree (owner_id, title)"
+    },
+    {
+      "indexname": "curated_list_pkey",
+      "tablename": "curated_list",
+      "indexdef": "CREATE UNIQUE INDEX curated_list_pkey ON douban.curated_list USING btree (list_id)"
+    },
+    {
+      "indexname": "idx_list_owner",
+      "tablename": "curated_list",
+      "indexdef": "CREATE INDEX idx_list_owner ON douban.curated_list USING btree (owner_id, created_at DESC)"
+    },
+    {
+      "indexname": "douban_short_comment_pkey",
+      "tablename": "douban_short_comment",
+      "indexdef": "CREATE UNIQUE INDEX douban_short_comment_pkey ON douban.douban_short_comment USING btree (comment_id)"
+    },
+    {
+      "indexname": "idx_douban_comment_movie",
+      "tablename": "douban_short_comment",
+      "indexdef": "CREATE INDEX idx_douban_comment_movie ON douban.douban_short_comment USING btree (movie_id)"
+    },
+    {
+      "indexname": "follow_pkey",
+      "tablename": "follow",
+      "indexdef": "CREATE UNIQUE INDEX follow_pkey ON douban.follow USING btree (follower_id, followee_id)"
+    },
+    {
+      "indexname": "idx_follow_followee",
+      "tablename": "follow",
+      "indexdef": "CREATE INDEX idx_follow_followee ON douban.follow USING btree (followee_id)"
+    },
+    {
+      "indexname": "idx_follow_follower",
+      "tablename": "follow",
+      "indexdef": "CREATE INDEX idx_follow_follower ON douban.follow USING btree (follower_id)"
+    },
+    {
+      "indexname": "list_item_pkey",
+      "tablename": "list_item",
+      "indexdef": "CREATE UNIQUE INDEX list_item_pkey ON douban.list_item USING btree (list_id, movie_id)"
+    },
+    {
+      "indexname": "idx_movie_rating",
+      "tablename": "movie",
+      "indexdef": "CREATE INDEX idx_movie_rating ON douban.movie USING btree (rating_avg DESC NULLS LAST) WHERE (rating_count > 0)"
+    },
+    {
+      "indexname": "idx_movie_title_trgm",
+      "tablename": "movie",
+      "indexdef": "CREATE INDEX idx_movie_title_trgm ON douban.movie USING gin (title gin_trgm_ops)"
+    },
+    {
+      "indexname": "idx_movie_year",
+      "tablename": "movie",
+      "indexdef": "CREATE INDEX idx_movie_year ON douban.movie USING btree (year)"
+    },
+    {
+      "indexname": "movie_douban_id_key",
+      "tablename": "movie",
+      "indexdef": "CREATE UNIQUE INDEX movie_douban_id_key ON douban.movie USING btree (douban_id)"
+    },
+    {
+      "indexname": "movie_pkey",
+      "tablename": "movie",
+      "indexdef": "CREATE UNIQUE INDEX movie_pkey ON douban.movie USING btree (movie_id)"
+    },
+    {
+      "indexname": "movie_credit_pkey",
+      "tablename": "movie_credit",
+      "indexdef": "CREATE UNIQUE INDEX movie_credit_pkey ON douban.movie_credit USING btree (movie_id, person_id, role)"
+    },
+    {
+      "indexname": "idx_movie_tag_tag",
+      "tablename": "movie_tag",
+      "indexdef": "CREATE INDEX idx_movie_tag_tag ON douban.movie_tag USING btree (tag_id, movie_id)"
+    },
+    {
+      "indexname": "movie_tag_pkey",
+      "tablename": "movie_tag",
+      "indexdef": "CREATE UNIQUE INDEX movie_tag_pkey ON douban.movie_tag USING btree (movie_id, tag_id)"
+    },
+    {
+      "indexname": "person_name_key",
+      "tablename": "person",
+      "indexdef": "CREATE UNIQUE INDEX person_name_key ON douban.person USING btree (name)"
+    },
+    {
+      "indexname": "person_pkey",
+      "tablename": "person",
+      "indexdef": "CREATE UNIQUE INDEX person_pkey ON douban.person USING btree (person_id)"
+    },
+    {
+      "indexname": "idx_review_movie_time",
+      "tablename": "review",
+      "indexdef": "CREATE INDEX idx_review_movie_time ON douban.review USING btree (movie_id, created_at DESC)"
+    },
+    {
+      "indexname": "idx_review_user_time",
+      "tablename": "review",
+      "indexdef": "CREATE INDEX idx_review_user_time ON douban.review USING btree (user_id, created_at DESC)"
+    },
+    {
+      "indexname": "review_one_per_user_movie",
+      "tablename": "review",
+      "indexdef": "CREATE UNIQUE INDEX review_one_per_user_movie ON douban.review USING btree (user_id, movie_id)"
+    },
+    {
+      "indexname": "review_pkey",
+      "tablename": "review",
+      "indexdef": "CREATE UNIQUE INDEX review_pkey ON douban.review USING btree (review_id)"
+    },
+    {
+      "indexname": "idx_review_like_user",
+      "tablename": "review_like",
+      "indexdef": "CREATE INDEX idx_review_like_user ON douban.review_like USING btree (user_id)"
+    },
+    {
+      "indexname": "review_like_pkey",
+      "tablename": "review_like",
+      "indexdef": "CREATE UNIQUE INDEX review_like_pkey ON douban.review_like USING btree (review_id, user_id)"
+    },
+    {
+      "indexname": "tag_name_key",
+      "tablename": "tag",
+      "indexdef": "CREATE UNIQUE INDEX tag_name_key ON douban.tag USING btree (name)"
+    },
+    {
+      "indexname": "tag_pkey",
+      "tablename": "tag",
+      "indexdef": "CREATE UNIQUE INDEX tag_pkey ON douban.tag USING btree (tag_id)"
+    },
+    {
+      "indexname": "watch_status_pkey",
+      "tablename": "watch_status",
+      "indexdef": "CREATE UNIQUE INDEX watch_status_pkey ON douban.watch_status USING btree (user_id, movie_id)"
+    }
+  ],
+  "triggers": [
+    {
+      "table_name": "review",
+      "trigger_name": "trg_review_del",
+      "action_timing": "AFTER",
+      "events": "DELETE",
+      "action_statement": "EXECUTE FUNCTION fn_review_sync_movie_stats()"
+    },
+    {
+      "table_name": "review",
+      "trigger_name": "trg_review_ins",
+      "action_timing": "AFTER",
+      "events": "INSERT",
+      "action_statement": "EXECUTE FUNCTION fn_review_sync_movie_stats()"
+    },
+    {
+      "table_name": "review",
+      "trigger_name": "trg_review_touch",
+      "action_timing": "BEFORE",
+      "events": "UPDATE",
+      "action_statement": "EXECUTE FUNCTION fn_touch_updated_at()"
+    },
+    {
+      "table_name": "review",
+      "trigger_name": "trg_review_upd",
+      "action_timing": "AFTER",
+      "events": "UPDATE",
+      "action_statement": "EXECUTE FUNCTION fn_review_sync_movie_stats()"
+    },
+    {
+      "table_name": "review_like",
+      "trigger_name": "trg_like_del",
+      "action_timing": "AFTER",
+      "events": "DELETE",
+      "action_statement": "EXECUTE FUNCTION fn_like_sync_review_count()"
+    },
+    {
+      "table_name": "review_like",
+      "trigger_name": "trg_like_ins",
+      "action_timing": "AFTER",
+      "events": "INSERT",
+      "action_statement": "EXECUTE FUNCTION fn_like_sync_review_count()"
+    },
+    {
+      "table_name": "watch_status",
+      "trigger_name": "trg_watch_status_touch",
+      "action_timing": "BEFORE",
+      "events": "UPDATE",
+      "action_statement": "EXECUTE FUNCTION fn_touch_updated_at()"
+    }
+  ],
+  "views": [
+    {
+      "view_name": "v_consistency_check",
+      "view_definition": " SELECT m.movie_id,\n    m.title,\n    m.rating_count AS cached_count,\n    COALESCE(t.cnt, 0) AS real_count,\n    m.rating_avg AS cached_avg,\n    t.avg_r AS real_avg\n   FROM (movie m\n     LEFT JOIN ( SELECT review.movie_id,\n            (count(*))::integer AS cnt,\n            round(avg(review.rating), 2) AS avg_r\n           FROM review\n          GROUP BY review.movie_id) t USING (movie_id))\n  WHERE ((m.rating_count <> COALESCE(t.cnt, 0)) OR ((m.rating_count > 0) AND (m.rating_avg IS DISTINCT FROM t.avg_r)) OR ((m.rating_count = 0) AND (m.rating_avg IS NOT NULL)));"
+    },
+    {
+      "view_name": "v_like_consistency_check",
+      "view_definition": " SELECT r.review_id,\n    r.like_count AS cached,\n    COALESCE(c.n, 0) AS \"real\"\n   FROM (review r\n     LEFT JOIN ( SELECT review_like.review_id,\n            (count(*))::integer AS n\n           FROM review_like\n          GROUP BY review_like.review_id) c USING (review_id))\n  WHERE (r.like_count <> COALESCE(c.n, 0));"
+    },
+    {
+      "view_name": "v_movie_rank",
+      "view_definition": " SELECT movie_id,\n    title,\n    year,\n    media_type,\n    rating_avg,\n    rating_count,\n    rank() OVER (ORDER BY rating_avg DESC, rating_count DESC) AS rank_no\n   FROM movie\n  WHERE (rating_count >= 3);"
+    },
+    {
+      "view_name": "v_movie_star_dist",
+      "view_definition": " SELECT m.movie_id,\n    m.title,\n    g.star,\n    COALESCE(c.n, (0)::bigint) AS cnt\n   FROM ((movie m\n     CROSS JOIN generate_series(1, 5) g(star))\n     LEFT JOIN ( SELECT review.movie_id,\n            review.rating AS star,\n            count(*) AS n\n           FROM review\n          GROUP BY review.movie_id, review.rating) c ON (((c.movie_id = m.movie_id) AND (c.star = g.star))));"
+    }
+  ],
+  "functions": [
+    {
+      "proname": "fn_like_sync_review_count",
+      "args": ""
+    },
+    {
+      "proname": "fn_review_sync_movie_stats",
+      "args": ""
+    },
+    {
+      "proname": "fn_touch_updated_at",
+      "args": ""
+    }
+  ],
+  "row_counts": {
+    "app_user": 5,
+    "curated_list": 2,
+    "douban_short_comment": 126,
+    "follow": 6,
+    "list_item": 5,
+    "movie": 127,
+    "movie_credit": 913,
+    "movie_tag": 316,
+    "person": 693,
+    "review": 12,
+    "review_like": 6,
+    "tag": 26,
+    "watch_status": 6
+  },
+  "consistency": {
+    "movie_mismatch": [],
+    "like_mismatch": []
+  },
+  "top_rated": [
+    {
+      "title": "大明王朝1566",
+      "rating_count": 2,
+      "rating_avg": "5.00",
+      "real_avg": "5.00",
+      "real_count": 2
+    },
+    {
+      "title": "老友记  第五季",
+      "rating_count": 1,
+      "rating_avg": "5.00",
+      "real_avg": "5.00",
+      "real_count": 1
+    },
+    {
+      "title": "老友记 第十季",
+      "rating_count": 1,
+      "rating_avg": "5.00",
+      "real_avg": "5.00",
+      "real_count": 1
+    },
+    {
+      "title": "坂本龙一特别线上钢琴独奏会2022",
+      "rating_count": 2,
+      "rating_avg": "4.50",
+      "real_avg": "4.50",
+      "real_count": 2
+    },
+    {
+      "title": "瑞克和莫蒂 第二季",
+      "rating_count": 1,
+      "rating_avg": "4.00",
+      "real_avg": "4.00",
+      "real_count": 1
+    }
+  ]
+}
